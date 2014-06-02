@@ -39,6 +39,15 @@ This plugin includes two main types of filters that extend the basic L.ImageFilt
 
 The L.CanvasFilter class provides an extensible mechanism for defining Canvas based filters.  Most of the time, these filters operate on canvas channel data through the use of L.CanvasChannelFilter-based classes, but the L.CanvasFilter class can be extended directly, allowing the use of external canvas libraries for canvas manipulation (e.g. Cayman JS).
 
+```javascript
+var baseLayer = new L.TileLayer('http://otile1.mqcdn.com/tiles/1.0.0/map/{z}/{x}/{y}.jpg', {
+	filter: function () {
+		new L.CSSFilter(this, {
+			filters: ['invert(100%)']
+		}).render();
+	}
+});
+```
 ### CSS3 Image Filters
 
 The L.CSSFilter class provides a mechanism for applying one or more CSS3 image filters to Leaflet map tiles.  Supply filters by providing an array of CSS3 image filter strings (e.g. ['saturate(200%)','hue-rotate(30deg)']).
