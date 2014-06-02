@@ -33,7 +33,7 @@ baseLayer.setFilter(function () {
 
 ## Details
 
-This plugin includes two main types of filters that extend the basic L.ImageFilter class:  Canvas filters and CSS3 image filters.  If you're supporting modern browsers, then CSS3 image filters are the preferred approach, since they're faster than using canvas.  However, there's are only a select number of effects you can apply using CSS3 image filters, whereas canvas filters can be customized to do lots of things
+This plugin includes two main types of filters that extend the basic L.ImageFilter class:  Canvas filters and CSS3 image filters.  If you're supporting modern browsers, then CSS3 image filters are the preferred approach, since they're faster than using canvas.  However, there's are only a select number of effects you can apply using CSS3 image filters, whereas canvas filters can be customized to do lots of things.  Note that this plugin hasn't been tested and definitely won't work on browsers below IE 9.
 
 ### Canvas Filters
 
@@ -41,7 +41,7 @@ The L.CanvasFilter class provides an extensible mechanism for defining Canvas ba
 
 ### CSS3 Image Filters
 
-The L.CSSFilter class provides a mechanism for applying one or more CSS3 image filters to Leaflet map tiles.  Supply filters by providing an array of CSS3 image filter strings (e.g. [saturate(200%)]).
+The L.CSSFilter class provides a mechanism for applying one or more CSS3 image filters to Leaflet map tiles.  Supply filters by providing an array of CSS3 image filter strings (e.g. ['saturate(200%)','hue-rotate(30deg)']).
 
 ### Presets
 
