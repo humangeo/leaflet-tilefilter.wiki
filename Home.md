@@ -45,4 +45,4 @@ The L.CSSFilter class provides a mechanism for applying one or more CSS3 image f
 
 ### Presets
 
-The plugin includes a number of filter presets.  These are listed in the L.ImageFilters.Presets object.  There are both Canvas and CSS3 presets definedL  L.ImageFilters.Presets.Canvas and L.ImageFilters.Presets.CSS.
+The plugin includes a number of filter presets.  These are listed in the L.ImageFilters.Presets object.  There are both Canvas and CSS3 presets definedL  L.ImageFilters.Presets.CanvasChannel and L.ImageFilters.Presets.CSS.
