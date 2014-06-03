@@ -78,4 +78,4 @@ var baseLayer = new L.TileLayer('http://otile1.mqcdn.com/tiles/1.0.0/map/{z}/{x}
 
 ### Presets
 
-The plugin includes a number of filter presets.  These are listed in the L.ImageFilters.Presets object.  There are both Canvas and CSS3 presets definedL  L.ImageFilters.Presets.CanvasChannel and L.ImageFilters.Presets.CSS.
+The plugin includes a number of filter presets.  These are listed in the L.ImageFilters.Presets object.  There are both Canvas and CSS3 presets defined:  L.ImageFilters.Presets.CanvasChannel and L.ImageFilters.Presets.CSS.
