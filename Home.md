@@ -9,6 +9,8 @@ It was originally inspired by [Ilya Zverev](https://github.com/Zverik)'s [Leafle
 
 ## Basic Usage
 
+Add L.TileLayer based classes will now support passing a filter option in the constructor as well as setFilter and clearFilter methods.
+
 ```javascript
 var baseLayer = new L.TileLayer('http://otile1.mqcdn.com/tiles/1.0.0/map/{z}/{x}/{y}.jpg', {
 	filter: function () {
@@ -33,11 +35,27 @@ baseLayer.setFilter(function () {
 
 ## Details
 
-This plugin includes two main types of filters that extend the basic L.ImageFilter class:  Canvas filters and CSS3 image filters.  If you're supporting modern browsers, then CSS3 image filters are the preferred approach, since they're faster than using canvas.  However, there's are only a select number of effects you can apply using CSS3 image filters, whereas canvas filters can be customized to do lots of things.  Note that this plugin hasn't been tested and definitely won't work on browsers below IE 9.
+This plugin includes two main types of filters that extend a basic L.ImageFilter class:  Canvas filters and CSS3 image filters.  If you're supporting modern browsers, then CSS3 image filters are the preferred approach, since they're faster than using canvas-based approaches.  However, there's are only a select number of effects you can apply using CSS3 image filters, whereas canvas filters can be customized to do lots of things.  Note that this plugin hasn't been tested and definitely won't work on browsers below IE 9.
 
 ### Canvas Filters
 
-The L.CanvasFilter class provides an extensible mechanism for defining Canvas based filters.  Most of the time, these filters operate on canvas channel data through the use of L.CanvasChannelFilter-based classes, but the L.CanvasFilter class can be extended directly, allowing the use of external canvas libraries for canvas manipulation (e.g. Cayman JS).
+The L.CanvasFilter class provides an extensible mechanism for defining Canvas based filters.  Most of the time, these filters operate on canvas channel data through the use of L.CanvasChannelFilter-based classes, but the L.CanvasFilter class can be extended directly by overriding the _render_ method, allowing the use of external canvas libraries for canvas manipulation (e.g. Cayman JS).
+
+```javascript
+var baseLayer = new L.TileLayer('http://otile1.mqcdn.com/tiles/1.0.0/map/{z}/{x}/{y}.jpg', {
+	filter: function () {
+		new L.CanvasFilter(this, {
+			filter: function (imageData) {
+                            return new L.CanvasChannelFilters.Sepia(imageData).render();
+                        }
+		}).render();
+	}
+});
+```
+
+### CSS3 Image Filters
+
+The L.CSSFilter class provides a mechanism for applying one or more CSS3 image filters to Leaflet map tiles.  Supply filters by providing an array of CSS3 image filter strings (e.g. ['saturate(200%)','hue-rotate(30deg)']).
 
 ```javascript
 var baseLayer = new L.TileLayer('http://otile1.mqcdn.com/tiles/1.0.0/map/{z}/{x}/{y}.jpg', {
@@ -48,9 +66,6 @@ var baseLayer = new L.TileLayer('http://otile1.mqcdn.com/tiles/1.0.0/map/{z}/{x}
 	}
 });
 ```
-### CSS3 Image Filters
-
-The L.CSSFilter class provides a mechanism for applying one or more CSS3 image filters to Leaflet map tiles.  Supply filters by providing an array of CSS3 image filter strings (e.g. ['saturate(200%)','hue-rotate(30deg)']).
 
 ### Presets
 
