@@ -37,7 +37,7 @@ The _filter_ option, or the argument passed to _setFilter_ is a function that sh
 
 ## Details
 
-This plugin includes two main types of filters that extend a basic L.ImageFilter class:  Canvas filters and CSS3 image filters.  If you're supporting modern browsers, then CSS3 image filters are the preferred approach, since they're faster than using canvas-based approaches.  However, there's are only a select number of effects you can apply using CSS3 image filters, whereas canvas filters can be customized to do lots of things.  Note that this plugin hasn't been tested and definitely won't work on browsers below IE 9.
+This plugin includes two main types of filters that extend a basic L.ImageFilter class:  Canvas filters and CSS3 image filters.  If you're supporting modern browsers, then CSS3 image filters are the preferred approach, since they're faster than using canvas-based approaches.  However, there are only a select number of effects you can apply using CSS3 image filters, whereas canvas filters can be customized to do lots of things.  Note that this plugin hasn't been tested and definitely won't work on browsers below IE 9 without using some sort of polyfill.
 
 ### Canvas Filters
 
