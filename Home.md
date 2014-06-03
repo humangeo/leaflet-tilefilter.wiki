@@ -9,7 +9,7 @@ It was originally inspired by [Ilya Zverev](https://github.com/Zverik)'s [Leafle
 
 ## Basic Usage
 
-Add L.TileLayer based classes will now support passing a filter option in the constructor as well as setFilter and clearFilter methods.
+All L.TileLayer based classes will now support passing a filter option in the constructor as well as setFilter and clearFilter methods.
 
 ```javascript
 var baseLayer = new L.TileLayer('http://otile1.mqcdn.com/tiles/1.0.0/map/{z}/{x}/{y}.jpg', {
