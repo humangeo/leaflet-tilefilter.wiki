@@ -33,6 +33,8 @@ baseLayer.setFilter(function () {
 });
 ```
 
+The _filter_ option, or the argument passed to _setFilter_ is a function that should operate on the tile data by instantiating a new L.CanvasFilter or L.CSSFilter and calling _render_ on that filter.  The context of this function (the _this_ variable) is the Leaflet tile object.
+
 ## Details
 
 This plugin includes two main types of filters that extend a basic L.ImageFilter class:  Canvas filters and CSS3 image filters.  If you're supporting modern browsers, then CSS3 image filters are the preferred approach, since they're faster than using canvas-based approaches.  However, there's are only a select number of effects you can apply using CSS3 image filters, whereas canvas filters can be customized to do lots of things.  Note that this plugin hasn't been tested and definitely won't work on browsers below IE 9.
@@ -52,6 +54,13 @@ var baseLayer = new L.TileLayer('http://otile1.mqcdn.com/tiles/1.0.0/map/{z}/{x}
 	}
 });
 ```
+
+Most of the time, you will provide a predefined canvas channel filter when instantiating an L.CanvasFilter instance, by specifying a _channelFilter_ option in the constructor.  The _channelFilter_ option expects a function that operates on the canvas _imageData_, which is an array of RGBA pixel channels.
+
+#### Canvas Channel Filters
+
+There are multiple predefined canvas channel filters available for use with the L.CanvasFilter class.
+
 
 ### CSS3 Image Filters
 
