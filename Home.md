@@ -44,11 +44,11 @@ The L.CanvasFilter class provides an extensible mechanism for defining Canvas ba
 ```javascript
 var baseLayer = new L.TileLayer('http://otile1.mqcdn.com/tiles/1.0.0/map/{z}/{x}/{y}.jpg', {
 	filter: function () {
-		new L.CanvasFilter(this, {
-			filter: function (imageData) {
-                            return new L.CanvasChannelFilters.Sepia(imageData).render();
-                        }
-		}).render();
+	        new L.CanvasFilter(this, {
+		        channelFilter: function (imageData) {
+			        return new L.CanvasChannelFilters.Sepia(imageData).render();
+		        }
+	        }).render();
 	}
 });
 ```
