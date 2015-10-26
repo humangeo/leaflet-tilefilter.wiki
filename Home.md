@@ -14,22 +14,22 @@ All L.TileLayer based classes will now support passing a filter option in the co
 ```javascript
 var baseLayer = new L.TileLayer('http://otile1.mqcdn.com/tiles/1.0.0/map/{z}/{x}/{y}.jpg', {
 	filter: function () {
-		new L.CSSFilter(this, {
+		new L.CSSFilter({
 			filters: ['saturate(200%)']
-		}).render();
+		}).render(this);
 	}
 });
 
 var baseLayer = new L.StamenTileLayer('toner');
 
-baseLayer.setFilter(function () {
-	new L.CanvasFilter(this, {
+baseLayer.setFilter(function (image, ctx) {
+	new L.CanvasFilter({
 		channelFilter: function (imageData) {
-			return new L.CanvasChannelFilters.Colorize(imageData, {
+			return new L.CanvasChannelFilters.Colorize({
 				values: [100, 100]
-			}).render();
+			}).render(imageData);
 		}
-	}).render();
+	}).render(this, image, ctx);
 });
 ```
 
@@ -45,12 +45,12 @@ The L.CanvasFilter class provides an extensible mechanism for defining Canvas ba
 
 ```javascript
 var baseLayer = new L.TileLayer('http://otile1.mqcdn.com/tiles/1.0.0/map/{z}/{x}/{y}.jpg', {
-	filter: function () {
-	        new L.CanvasFilter(this, {
+	filter: function (image, ctx) {
+	        new L.CanvasFilter({
 		        channelFilter: function (imageData) {
-			        return new L.CanvasChannelFilters.Sepia(imageData).render();
+			        return new L.CanvasChannelFilters.Sepia().render(imageData);
 		        }
-	        }).render();
+	        }).render(this, image, ctx);
 	}
 });
 ```
@@ -69,9 +69,9 @@ The L.CSSFilter class provides a mechanism for applying one or more CSS3 image f
 ```javascript
 var baseLayer = new L.TileLayer('http://otile1.mqcdn.com/tiles/1.0.0/map/{z}/{x}/{y}.jpg', {
 	filter: function () {
-		new L.CSSFilter(this, {
+		new L.CSSFilter({
 			filters: ['invert(100%)']
-		}).render();
+		}).render(this);
 	}
 });
 ```
