@@ -25,7 +25,7 @@ var baseLayer = new L.StamenTileLayer('toner');
 baseLayer.setFilter(function (image, ctx) {
 	new L.CanvasFilter({
 		channelFilter: function (imageData) {
-			return new L.CanvasChannelFilters.Colorize({
+			return new L.ChannelFilters.Colorize({
 				values: [100, 100]
 			}).render(imageData);
 		}
@@ -48,7 +48,7 @@ var baseLayer = new L.TileLayer('http://otile1.mqcdn.com/tiles/1.0.0/map/{z}/{x}
 	filter: function (image, ctx) {
 	        new L.CanvasFilter({
 		        channelFilter: function (imageData) {
-			        return new L.CanvasChannelFilters.Sepia().render(imageData);
+			        return new L.ChannelFilters.Sepia().render(imageData);
 		        }
 	        }).render(this, image, ctx);
 	}
